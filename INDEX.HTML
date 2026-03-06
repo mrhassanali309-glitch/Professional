@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Frontend By Hassan</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 10%;
+position:fixed;
+width:100%;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+z-index:999;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+}
+nav ul li a{
+position:relative;
+color:white;
+text-decoration:none;
+padding:5px 0;
+}
+
+nav ul li a::after{
+
+content:"";
+position:absolute;
+
+left:0;
+bottom:-5px;
+
+width:0%;
+height:2px;
+
+background:#00e5ff;
+
+transition:0.4s;
+
+}
+
+nav ul li a:hover::after{
+
+width:100%;
+
+}
+nav{
+
+animation:navDrop 1s ease;
+
+}
+
+@keyframes navDrop{
+
+0%{
+
+transform:translateY(-100%);
+opacity:0;
+
+}
+
+100%{
+
+transform:translateY(0);
+opacity:1;
+
+}
+
+}
+nav ul li a:hover{
+
+color:#00e5ff;
+
+text-shadow:0 0 10px #00e5ff;
+
+}
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+.hero-card{
+
+display:flex;
+gap:50px;
+align-items:center;
+
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,0.2);
+
+padding:50px;
+border-radius:25px;
+
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+
+animation:fade 1s;
+
+}
+
+.hero img{
+width:230px;
+border-radius:20px;
+}
+
+.hero-text h1{
+font-size:42px;
+}
+
+.hero-text p{
+margin-top:10px;
+color:#ddd;
+}
+
+.btn{
+
+display:inline-block;
+margin-top:20px;
+
+padding:12px 30px;
+
+background:linear-gradient(45deg,#00e5ff,#00ffcc);
+
+border-radius:30px;
+
+color:black;
+text-decoration:none;
+
+font-weight:600;
+
+transition:0.3s;
+
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+/* NEW RESUME BUTTON STYLE */
+.resume-btn {
+    display: inline-block;
+    margin-top: 20px;
+    margin-left: 10px;
+    padding: 12px 30px;
+    border: 2px solid #00e5ff;
+    border-radius: 30px;
+    color: #00e5ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.resume-btn:hover {
+    background: #00e5ff;
+    color: black;
+    transform: scale(1.1);
+} 
+/* SECTION */
+
+section{
+padding:100px 10%;
+}
+
+/* ABOUT */
+
+.about{
+display:flex;
+gap:60px;
+align-items:center;
+}
+
+.about img{
+width:260px;
+border-radius:20px;
+}
+
+/* SERVICES */
+
+.services{
+text-align:center;
+}
+
+.service-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.service-card{
+
+padding:30px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(10px);
+
+border:1px solid rgba(255,255,255,0.2);
+
+transition:0.4s;
+
+}
+
+.service-card i{
+
+font-size:35px;
+margin-bottom:15px;
+color:#00e5ff;
+
+}
+
+.service-card:hover{
+transform:translateY(-10px);
+}
+
+/* PROJECTS */
+
+.projects{
+
+text-align:center;
+
+}
+
+.project-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:30px;
+
+margin-top:40px;
+
+}
+
+.project-card{
+
+padding:35px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(10px);
+
+border:1px solid rgba(255,255,255,0.2);
+
+text-decoration:none;
+
+color:rgb(18, 240, 240);
+
+transition:0.4s;
+
+}
+
+.project-card i{
+
+font-size:40px;
+
+color:white;
+
+margin-bottom:15px;
+
+}
+
+.project-card h3{
+
+color:white;
+
+}
+
+.project-card:hover{
+
+transform:translateY(-10px) scale(1.05);
+
+color:#00e5ff;
+
+}
+
+.project-card:hover i{
+
+color:#00e5ff;
+
+}
+/* SKILLS */
+
+.skills{
+
+text-align:center;
+
+}
+
+.skills h2{
+
+font-size:36px;
+
+}
+
+.skills-container{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:30px;
+
+margin-top:50px;
+
+}
+
+.skill-card{
+
+padding:30px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,0.2);
+
+transition:0.4s;
+
+}
+
+.skill-card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 20px 40px rgba(0,0,0,0.5);
+
+}
+
+.skill-card i{
+
+font-size:40px;
+
+color:#00e5ff;
+
+margin-bottom:15px;
+
+}
+
+.progress{
+
+width:100%;
+
+height:8px;
+
+background:#222;
+
+border-radius:10px;
+
+margin-top:10px;
+
+overflow:hidden;
+
+}
+
+.progress span{
+
+display:block;
+
+height:8px;
+
+background:linear-gradient(90deg,#00e5ff,#00ffcc);
+
+border-radius:10px;
+
+animation:skillAnim 2s;
+
+}
+
+@keyframes skillAnim{
+
+0%{
+
+width:0;
+
+}
+
+}
+/* CONTACT */
+
+.contact{
+text-align:center;
+}
+
+.contact form{
+
+max-width:500px;
+
+margin:auto;
+
+display:flex;
+flex-direction:column;
+
+gap:15px;
+
+margin-top:30px;
+
+}
+
+.contact input,
+.contact textarea{
+
+padding:12px;
+
+border:none;
+
+border-radius:10px;
+
+}
+
+.contact button{
+
+padding:12px;
+
+border:none;
+
+border-radius:25px;
+
+background:#00e5ff;
+
+font-weight:600;
+
+}
+
+/* FOOTER */
+
+footer{
+
+margin-top:100px;
+
+padding:50px;
+
+text-align:center;
+
+background:rgba(255,255,255,0.05);
+
+}
+
+.social{
+
+margin-top:20px;
+
+}
+
+.social a{
+
+margin:0 12px;
+
+font-size:22px;
+
+color:white;
+
+transition:0.3s;
+
+}
+
+.social a:hover{
+
+color:#00e5ff;
+transform:scale(1.2);
+
+}
+
+/* ANIMATION */
+
+@keyframes fade{
+
+0%{
+opacity:0;
+transform:translateY(40px);
+}
+
+100%{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>Frontend By Hassan</h2>
+
+<ul>
+
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<section class="hero" id="home">
+
+<div class="hero-card">
+
+<img src="picture.jpeg">
+
+<div class="hero-text">
+
+<h1>Hassan</h1>
+
+<p>Frontend Developer & Web Designer</p>
+
+<a href="#projects" class="btn">View Projects</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="about" id="about">
+
+<img src="picture.jpeg">
+
+<div>
+
+<h2>About Me</h2>
+
+<p>
+
+My name is Hassan Ali. I am a passionate Frontend Developer and Web Designer.  
+I create modern responsive websites with clean UI design and smooth animations.
+
+</p>
+<a href="Hassan_Ali_FlowCV_Resume_2026-03-06.pdf" target="_blank" class="resume-btn">Resume</a>
+
+</div>
+
+</section>
+
+<section class="services" id="services">
+
+<h2>My Services</h2>
+
+<div class="service-grid">
+
+<div class="service-card">
+
+<i class="fa-solid fa-code"></i>
+
+<h3>Frontend Development</h3>
+
+<p>Modern websites using HTML CSS JavaScript.</p>
+
+</div>
+
+<div class="service-card">
+
+<i class="fa-solid fa-palette"></i>
+
+<h3>Web Design</h3>
+
+<p>Creative and premium UI design.</p>
+
+</div>
+
+<div class="service-card">
+
+<i class="fa-solid fa-mobile-screen"></i>
+
+<h3>Responsive Design</h3>
+
+<p>Mobile tablet and desktop friendly design.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="projects" id="projects">
+
+<h2>My Projects</h2>
+
+<div class="project-grid">
+
+<a href="#" class="project-card">
+
+<i class="fa-solid fa-globe"></i>
+
+<h3>Business Website</h3>
+
+</a>
+
+<a href="#" class="project-card">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+<h3>Ecommerce Store</h3>
+
+</a>
+
+<a href="#" class="project-card">
+
+<i class="fa-solid fa-user"></i>
+
+<h3>Portfolio Website</h3>
+
+</a>
+
+<a href="#" class="project-card">
+
+<i class="fa-solid fa-code"></i>
+
+<h3>Landing Page</h3>
+
+</a>
+
+</div>
+
+</section>
+
+<section class="skills" id="skills">
+
+<h2>My Skills</h2>
+
+<div class="skills-container">
+
+<div class="skill-card">
+
+<i class="fa-brands fa-html5"></i>
+
+<h3>HTML</h3>
+
+<div class="progress">
+<span style="width:95%"></span>
+</div>
+
+</div>
+
+
+<div class="skill-card">
+
+<i class="fa-brands fa-css3-alt"></i>
+
+<h3>CSS</h3>
+
+<div class="progress">
+<span style="width:90%"></span>
+</div>
+
+</div>
+
+
+<div class="skill-card">
+
+<i class="fa-brands fa-js"></i>
+
+<h3>JavaScript</h3>
+
+<div class="progress">
+<span style="width:80%"></span>
+</div>
+
+</div>
+
+
+<div class="skill-card">
+
+<i class="fa-solid fa-pen-ruler"></i>
+
+<h3>UI Design</h3>
+
+<div class="progress">
+<span style="width:85%"></span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="contact" id="contact">
+
+<h2>Contact Me</h2>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea placeholder="Your Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</section>
+
+<footer>
+
+<h3>Frontend By Hassan</h3>
+
+<div class="social">
+
+<a href="https://www.facebook.com/share/178C2EoHnb/"><i class="fab fa-facebook"></i></a>
+
+<a href="https://whatsapp.com/channel/0029VbCdTLjEKyZOtPTIqO1E"><i class="fab fa-whatsapp"></i></a>
+
+<a href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=lbady56"><i class="fab fa-instagram"></i></a>
+
+<a href="https://www.tiktok.com/@frontendbyhassan?_r=1&_t=ZS-94DGKw6XLm5"><i class="fab fa-tiktok"></i></a>
+
+<a href="https://www.youtube.com/@FrontendByHassan"><i class="fab fa-youtube"></i></a>
+
+</div>
+
+<p style="margin-top:20px">© 2026 Hassan Ali</p>
+
+</footer>
+
+</body>
+</html>
